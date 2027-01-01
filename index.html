@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你是I人还是E人｜60题性格类型测试·心智阶段解读</title>
+<meta name="description" content="60道日常选择题，测出你的性格类型与心智阶段，生成梦幻卡牌结果海报。仅供趣味娱乐。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#f4efff;--muted:#b9a8d9;--gold:#f2c66d}
+body{min-height:100vh;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:20px 16px 44px;background:radial-gradient(600px 400px at 20% -5%,#6d3df5 0,transparent 60%),radial-gradient(500px 380px at 90% 10%,#b03df5 0,transparent 55%),linear-gradient(180deg,#1b1035,#2a1650 55%,#170d2e)}
+.wrap{max-width:460px;margin:0 auto;position:relative}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#ffe9b0,transparent),radial-gradient(2px 2px at 88% 42%,#fff,transparent),radial-gradient(1.5px 1.5px at 24% 64%,#d9c8ff,transparent),radial-gradient(2px 2px at 62% 82%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 34%,#fff,transparent)}
+.support{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em;margin-bottom:16px}
+.kicker{text-align:center;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.4em;text-indent:.4em}
+h1{text-align:center;font-size:38px;line-height:1.25;margin:10px 0 6px;font-weight:900;text-shadow:0 4px 24px rgba(140,80,255,.6)}
+h1 .i{color:#7ee8d8}h1 .e{color:#ffb36b}
+.sub{text-align:center;color:var(--muted);font-size:14px;line-height:1.75;margin:8px 10px 18px}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+.dim{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 2px;text-align:center;backdrop-filter:blur(6px)}
+.dim b{display:block;font-size:15px}.dim span{font-size:11px;color:var(--muted)}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px 18px;box-shadow:0 18px 44px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.progress{height:8px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#ec4899,#f2c66d);border-radius:99px;transition:width .25s}
+.count{color:var(--muted);font-size:12px;text-align:right;margin-bottom:14px}
+.q{font-size:20px;line-height:1.55;font-weight:700;min-height:62px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;font-size:16px;line-height:1.6;cursor:pointer;margin-top:12px;color:var(--ink)}
+.opt:active{border-color:var(--gold);background:rgba(242,198,109,.14)}
+.back{background:none;border:0;color:var(--muted);font-size:13px;margin-top:16px;cursor:pointer;padding:4px}
+.start-btn{width:100%;border:0;border-radius:999px;padding:17px;font-size:18px;font-weight:800;background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(190,60,220,.45)}
+.note{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin-top:16px}
+.result{display:none}
+.tarot{border-radius:26px;padding:26px 20px 22px;text-align:center;border:2px solid rgba(242,198,109,.65);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(255,255,255,.06);position:relative;overflow:hidden}
+.tarot:before{content:"✦ ✦ ✦";position:absolute;top:12px;left:0;right:0;color:rgba(255,233,176,.85);letter-spacing:1.2em;font-size:13px}
+.figure{width:150px;height:150px;margin:22px auto 4px}
+.type-code{font-size:58px;font-weight:900;letter-spacing:.06em;line-height:1.1;text-shadow:0 4px 20px rgba(0,0,0,.35)}
+.type-name{font-size:24px;font-weight:800;color:#ffe9b0;margin:2px 0 4px}
+.type-tag{color:rgba(255,255,255,.85);font-size:14px;line-height:1.7}
+.stage-badge{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,233,176,.7);color:#ffe9b0;font-size:13px;font-weight:800;letter-spacing:.08em}
+.bars{margin:20px 0 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 16px 8px}
+.bars h3{font-size:14px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.bar-row{margin:13px 0;font-size:13px}
+.bar-top{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted)}
+.bar-top .win{color:var(--ink);font-weight:800}
+.track{height:12px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden;display:flex}
+.track .fill{height:100%}.track .fill2{height:100%;opacity:.45}
+.sec{margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px}
+.sec .k{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.22em;margin-bottom:7px}
+.sec .v{font-size:15px;line-height:1.85;color:rgba(244,239,255,.94)}
+.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stage-cell{border-radius:14px;padding:11px 8px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:12px;color:var(--muted);line-height:1.6}
+.stage-cell b{display:block;font-size:14px;color:var(--ink)}
+.stage-cell.on{background:linear-gradient(160deg,rgba(139,92,246,.55),rgba(236,72,153,.45));border-color:var(--gold);color:#fff}
+#poster{width:100%;border-radius:20px;margin-top:16px;border:1px solid rgba(242,198,109,.5);display:none;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.again{width:100%;border:1.5px solid rgba(255,255,255,.25);background:transparent;border-radius:999px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;color:var(--ink)}
+.follow{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
+.follow b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+<div class="support">本测试工具技术支持由季晓男的商业实验室提供</div>
+<section id="intro">
+<div class="kicker">性格类型测试</div>
+<h1>你是<span class="i">I人</span>还是<span class="e">E人</span>？</h1>
+<p class="sub">60道日常选择题，约5分钟测出你的性格类型，<br>附心智阶段解读，生成梦幻卡牌结果海报。<br>凭第一感觉选，别想太久，越快越准。</p>
+<div class="dims">
+<div class="dim"><b>I / E</b><span>内向·外向</span></div>
+<div class="dim"><b>S / N</b><span>实感·直觉</span></div>
+<div class="dim"><b>T / F</b><span>思考·情感</span></div>
+<div class="dim"><b>J / P</b><span>判断·感知</span></div>
+</div>
+<button class="start-btn" id="startBtn">开始测试</button>
+<p class="note">16种性格类型＋低/中/高阶心智阶段解读。<br>仅供趣味娱乐与自我探索参考，不是官方心理测评。</p>
+</section>
+<section id="quiz" style="display:none">
+<div class="card">
+<div class="progress"><i id="prog"></i></div>
+<div class="count" id="count"></div>
+<div class="q" id="qText"></div>
+<button class="opt" id="optA"></button>
+<button class="opt" id="optB"></button>
+<button class="back" id="backBtn">← 上一题</button>
+</div>
+</section>
+<section id="result" class="result">
+<div class="kicker">你的性格卡牌</div>
+<div style="height:14px"></div>
+<div class="tarot" id="tarot">
+<div class="figure" id="figure"></div>
+<div class="type-code" id="typeCode"></div>
+<div class="type-name" id="typeName"></div>
+<p class="type-tag" id="typeTag"></p>
+<div class="stage-badge" id="stageBadge"></div>
+</div>
+<div class="bars"><h3>四 维 能 量</h3><div id="bars"></div></div>
+<div class="sec"><div class="k">心智阶段解读</div><div class="v" id="stageText"></div>
+<div class="stage-grid" id="stageGrid"></div></div>
+<div class="sec"><div class="k">你的优势</div><div class="v" id="strength"></div></div>
+<div class="sec"><div class="k">容易踩的坑</div><div class="v" id="pitfall"></div></div>
+<div class="sec"><div class="k">适合你的场景</div><div class="v" id="scene"></div></div>
+<img id="poster" alt="结果海报，长按保存">
+<p class="note">长按上方卡牌海报保存，发给朋友看看他们测出什么。</p>
+<button class="again" id="againBtn">再测一次</button>
+</section>
+<div class="follow">更多有趣小工具，关注公众号<br><b>「季晓男的商业实验室」</b></div>
+</div>
+<script>
+const QS=[
+ // E/I
+ {d:'EI',q:'周末终于空下来，你更想？',a:['约朋友出来聚一聚，热闹一下','E'],b:['一个人待着，看看剧、发发呆','I']},
+ {d:'EI',q:'在聚会上，你通常是？',a:['很快和陌生人聊起来','E'],b:['和熟人待在角落慢慢聊','I']},
+ {d:'EI',q:'忙了一整天，什么最能让你回血？',a:['和朋友吐槽聊天，越聊越精神','E'],b:['关起门来安静一会儿，谁也别找我','I']},
+ {d:'EI',q:'有个想法时，你习惯？',a:['先说出来，边说边想清楚','E'],b:['先在心里想透，再开口','I']},
+ {d:'EI',q:'朋友突然打电话约你今晚出去，你？',a:['好啊，走起！','E'],b:['先犹豫一下，能不能改天','I']},
+ {d:'EI',q:'你更享受哪种状态？',a:['被一群人围着，气氛拉满','E'],b:['一对一深聊，或者独处','I']},
+ {d:'EI',q:'走进一个全是陌生人的场合，你会？',a:['主动找人搭话，很快融入','E'],b:['先观察一会儿，等别人来找我','I']},
+ {d:'EI',q:'你的朋友圈/动态更像？',a:['经常分享日常，互动很多','E'],b:['很少发，看看别人就好','I']},
+ {d:'EI',q:'开会讨论时，你通常？',a:['想到就说，抢着发言','E'],b:['听完大家的，最后才表态','I']},
+ {d:'EI',q:'一个人吃饭逛街，你感觉？',a:['有点无聊，还是有人陪好','E'],b:['很自在，完全没问题','I']},
+ {d:'EI',q:'好消息来了，你第一反应？',a:['马上告诉朋友们一起开心','E'],b:['自己先消化一会儿，再慢慢说','I']},
+ {d:'EI',q:'你更喜欢哪种工作环境？',a:['热闹开放，随时能找人聊','E'],b:['安静独立，不被打扰','I']},
+ {d:'EI',q:'长时间独处后，你会？',a:['憋得慌，想赶紧找人','E'],b:['状态很好，还能继续','I']},
+ {d:'EI',q:'别人对你的第一印象多是？',a:['外向好聊，自来熟','E'],b:['安静慢热，熟了才放得开','I']},
+ {d:'EI',q:'选座位时你倾向？',a:['中间热闹的位置','E'],b:['靠边靠窗的角落','I']},
+ // S/N
+ {d:'SN',q:'学新东西时，你更喜欢？',a:['一步一步照着教程做，踏实','S'],b:['先搞懂原理和大框架，再自己摸索','N']},
+ {d:'SN',q:'别人讲一件事，你更关注？',a:['具体细节：时间、地点、数字','S'],b:['背后的意思和可能性','N']},
+ {d:'SN',q:'你更信任哪种判断？',a:['亲眼见过、亲手做过的经验','S'],b:['直觉和预感，常常还挺准','N']},
+ {d:'SN',q:'描述一个地方时，你会说？',a:['它长什么样、有什么、怎么走','S'],b:['它给人的感觉、像什么氛围','N']},
+ {d:'SN',q:'做事时你更在意？',a:['把眼前的事做对、做扎实','S'],b:['这件事以后能变成什么样','N']},
+ {d:'SN',q:'你脑子里经常？',a:['想着手头要处理的具体事情','S'],b:['天马行空，冒出各种新点子','N']},
+ {d:'SN',q:'看电影时你更注意？',a:['剧情细节和画面真实感','S'],b:['隐喻、主题和导演想表达什么','N']},
+ {d:'SN',q:'买东西时你更看重？',a:['参数、口碑、实际用途','S'],b:['设计感和它代表的生活方式','N']},
+ {d:'SN',q:'你更擅长记住？',a:['具体发生过的事和细节','S'],b:['事情的整体感觉和规律','N']},
+ {d:'SN',q:'面对新任务，你先想？',a:['具体要做哪几步','S'],b:['最后能做成什么样','N']},
+ {d:'SN',q:'你说话更习惯？',a:['直来直去，说具体的','S'],b:['打比方、绕一点但有画面感','N']},
+ {d:'SN',q:'你更相信哪句话？',a:['眼见为实','S'],b:['感觉对了就对了','N']},
+ {d:'SN',q:'整理资料时你倾向？',a:['按类别一条条归好','S'],b:['先抓主线，细节以后再补','N']},
+ {d:'SN',q:'你对未来的态度更像？',a:['一步一步来，别想太远','S'],b:['经常想象五年后、十年后的样子','N']},
+ {d:'SN',q:'朋友讲八卦，你追问的是？',a:['然后呢？具体怎么回事','S'],b:['你觉得他为什么会这样','N']},
+ // T/F
+ {d:'TF',q:'朋友向你诉苦，你第一反应？',a:['帮他分析问题出在哪，怎么解决','T'],b:['先安慰他，让他感觉被理解','F']},
+ {d:'TF',q:'做决定时，你更看重？',a:['逻辑对不对、划不划算','T'],b:['大家感受如何、会不会伤感情','F']},
+ {d:'TF',q:'被批评时，你更在意？',a:['他说的有没有道理','T'],b:['他说话的态度和语气','F']},
+ {d:'TF',q:'团队里意见不一致，你会？',a:['摆事实讲道理，谁对听谁的','T'],b:['先照顾每个人的情绪，找个大家都舒服的方案','F']},
+ {d:'TF',q:'你更希望别人评价你？',a:['靠谱、能干、判断准','T'],b:['温暖、体贴、好相处','F']},
+ {d:'TF',q:'规则和人情冲突时，你倾向？',a:['规则就是规则，一视同仁','T'],b:['看情况，人情也要顾','F']},
+ {d:'TF',q:'买贵重东西纠结时，你靠？',a:['列优缺点算性价比','T'],b:['看自己喜不喜欢、用着开不开心','F']},
+ {d:'TF',q:'朋友做错事，你会？',a:['直接指出问题在哪','T'],b:['委婉提醒，怕他难受','F']},
+ {d:'TF',q:'你更讨厌哪种情况？',a:['不讲逻辑、胡搅蛮缠','T'],b:['冷漠无情、不顾别人感受','F']},
+ {d:'TF',q:'表扬别人时你更常说？',a:['你这事办得漂亮','T'],b:['你这个人真好','F']},
+ {d:'TF',q:'吵架时你更想？',a:['把道理说清楚，分个对错','T'],b:['先和好，道理以后再说','F']},
+ {d:'TF',q:'选工作时你更看重？',a:['前景、收入、成长空间','T'],b:['氛围、老板和同事好不好相处','F']},
+ {d:'TF',q:'别人情绪低落时，你？',a:['想帮他找到原因和办法','T'],b:['陪着他，情绪会传染给你','F']},
+ {d:'TF',q:'你做决定后会？',a:['很少后悔，逻辑上站得住','T'],b:['会想有没有让谁不舒服','F']},
+ {d:'TF',q:'你更认同哪句话？',a:['对事不对人','T'],b:['人心都是肉长的','F']},
+ // J/P
+ {d:'JP',q:'出门旅行前，你会？',a:['行程订好、攻略做足才安心','J'],b:['大概有个方向，到了再说','P']},
+ {d:'JP',q:'你的桌面/房间通常？',a:['东西各就各位，乱了就难受','J'],b:['看着乱，但我知道东西在哪','P']},
+ {d:'JP',q:'有个任务下周交，你会？',a:['提前做完，免得惦记','J'],b:['临近截止效率最高','P']},
+ {d:'JP',q:'计划被打乱时，你？',a:['有点烦躁，想尽快回到正轨','J'],b:['无所谓，说不定有意外惊喜','P']},
+ {d:'JP',q:'做选择时你更像？',a:['尽快定下来，定了就推进','J'],b:['多留几个选项，看看再说','P']},
+ {d:'JP',q:'你更喜欢哪种生活节奏？',a:['有条理、按计划来','J'],b:['随性一点，跟着感觉走','P']},
+ {d:'JP',q:'你的手机相册/文件？',a:['分好类，找东西很快','J'],b:['全堆一起，靠搜索找','P']},
+ {d:'JP',q:'约好八点见面，你通常？',a:['提前到，迟到很难受','J'],b:['差不多到点，偶尔迟到','P']},
+ {d:'JP',q:'买了新东西，你会？',a:['马上拆开用/收好','J'],b:['放一阵子，想起来再说','P']},
+ {d:'JP',q:'周末安排你更喜欢？',a:['提前排好，心里有数','J'],b:['睡醒再决定去哪','P']},
+ {d:'JP',q:'做一半的事被打断，你？',a:['想先做完再处理别的','J'],b:['先放下，回来再接着弄','P']},
+ {d:'JP',q:'购物时你更像？',a:['列好清单照着买','J'],b:['逛到什么喜欢什么','P']},
+ {d:'JP',q:'你对截止日期的态度？',a:['是底线，必须提前交','J'],b:['是参考，实在不行还能商量','P']},
+ {d:'JP',q:'房间乱了你会？',a:['马上收拾，乱着睡不着','J'],b:['忍得住，哪天心血来潮大扫除','P']},
+ {d:'JP',q:'你更享受？',a:['事情一件件打勾的成就感','J'],b:['随心所欲、不被安排的自由','P']}
+];
+const TYPES={
+ INTJ:['建筑师','冷静的战略家，心里有张大棋盘','看得远、想得深，复杂问题在你手里能拆成清晰的步骤。','容易显得高冷，不爱解释，别人跟不上你的思路时会误会你。','需要独立思考和长期规划的工作，一个人攻坚最出活。'],
+ INTP:['逻辑学家','好奇心爆棚的思考者','脑子转得快，对原理和本质有天然的兴趣，点子一个接一个。','想得多做得少，兴趣来得快去得也快，容易烂尾。','研究、分析、探索型的事情，自由度越高你越强。'],
+ ENTJ:['指挥官','天生的组织者，目标感极强','决断快、推进力强，再乱的局面你也能排兵布阵。','太直接，容易压到别人，耐心是你的修炼课。','带团队、做项目、开疆拓土，越大的场面越适合你。'],
+ ENTP:['辩论家','点子王，越辩越兴奋','反应快、创意多，任何话题都能聊出新角度。','三分钟热度，收尾和细节是你的短板。','头脑风暴、创业探索、需要快速应变的场合。'],
+ INFJ:['提倡者','安静但有力量的理想主义者','洞察人心，认准的事能坚持很久，影响力润物无声。','想太多、容易内耗，别人的情绪你全接住了。','一对一深度沟通、创作、帮助他人成长的事情。'],
+ INFP:['调停者','温柔的梦想家，心里有片海','共情力强、想象力丰富，对美和意义特别敏感。','容易逃避冲突，现实事务一多就想躲。','写作、艺术、需要真诚表达的空间。'],
+ ENFJ:['主人公','天生的领袖，感染力拉满','能把一群人凝聚起来，谁在你身边都被照顾到。','太在意别人评价，容易把自己排在最后。','组织活动、教学、带团队成长的角色。'],
+ ENFP:['竞选者','快乐源泉，热情挡不住','好奇心和感染力双高，新朋友新机会都向你靠拢。','专注力容易飘，答应的事太多忙不过来。','创意、社交、探索新领域的舞台。'],
+ ISTJ:['物流师','靠谱本谱，说到做到','细致、守信、有条理，交到你手里的事让人放心。','不太爱变通，新方法你总要观察很久才接受。','流程清晰、需要长期稳定的岗位和项目。'],
+ ISFJ:['守卫者','默默守护大家的人','体贴、耐心、记性好，谁的喜好你都记得清清楚楚。','不爱拒绝，容易把自己累垮还不说。','照顾他人、维护团队氛围的角色。'],
+ ESTJ:['总经理','执行力天花板，规矩立得住','组织能力强、做事干脆，混乱的局面你一来就顺了。','容易显得强势，给别人留点弹性会更好。','管理、运营、需要落地执行的事情。'],
+ ESFJ:['执政官','热心肠的大家长','热心、周到、会来事，有你在气氛就不会冷场。','太在意别人的看法，拒绝别人对你很难。','服务、协调、社群运营这类和人打交道的事。'],
+ ISTP:['鉴赏家','动手能力满格的冷静派','冷静、灵活、实操强，什么东西到你手里都能修好。','不爱被管束，长期重复的事会让你无聊。','技术、维修、户外、需要临场应变的活。'],
+ ISFP:['探险家','低调的艺术家，活在当下','审美在线、随和真实，对生活的小美好特别敏感。','不爱规划和争辩，容易被强势的人带着走。','设计、手作、体验类创作，自由节奏最适合你。'],
+ ESTP:['企业家','行动派，刺激就是动力','胆大、反应快、会玩会聊，机会来了你第一个冲。','耐心有限，长线投入容易中途跑偏。','销售、谈判、快节奏的实战场合。'],
+ ESFP:['表演者','气氛组组长，快乐制造机','热情、好玩、感染力强，有你的地方就有笑声。','容易被当下的快乐带走，存钱和规划要刻意练。','舞台、社交、内容创作，人越多你越闪光。']
+};
+const LOOK={
+ INTJ:['#5b3df5','#2a1650','♟'],INTP:['#3d7bf5','#12294f','✧'],ENTJ:['#8b2fc9','#33104f','♜'],ENTP:['#c93d8f','#4f1031','✦'],
+ INFJ:['#4f46e5','#1c1b4b','☾'],INFP:['#7c5cd6','#2e1a5e','❀'],ENFJ:['#d97706','#4a2403','☀'],ENFP:['#ec4899','#571133','✿'],
+ ISTJ:['#2563eb','#0f2447','⬢'],ISFJ:['#0d9488','#06302b','❤'],ESTJ:['#b45309','#3d1e02','⬣'],ESFJ:['#db2777','#4a0e2a','✚'],
+ ISTP:['#0891b2','#07303d','⚙'],ISFP:['#9333ea','#35104f','♪'],ESTP:['#ea580c','#451a03','⚡'],ESFP:['#e11d63','#4a0a22','★']};
+const DIMS=[['EI','E','I','外向','内向','#f59e0b'],['SN','S','N','实感','直觉','#38bdf8'],['TF','T','F','思考','情感','#34d399'],['JP','J','P','判断','感知','#f472b6']];
+let idx=0,answers=[];
+const $=id=>document.getElementById(id);
+$('startBtn').onclick=()=>{$('intro').style.display='none';$('quiz').style.display='block';render();};
+function render(){const q=QS[idx];$('prog').style.width=(idx/QS.length*100)+'%';$('count').textContent=(idx+1)+' / '+QS.length;$('qText').textContent=q.q;$('optA').textContent=q.a[0];$('optB').textContent=q.b[0];$('backBtn').style.visibility=idx===0?'hidden':'visible';}
+function choose(side){answers[idx]=QS[idx][side][1];if(idx<QS.length-1){idx++;render();}else{finish();}}
+$('optA').onclick=()=>choose('a');$('optB').onclick=()=>choose('b');
+$('backBtn').onclick=()=>{if(idx>0){idx--;render();}};
+$('againBtn').onclick=()=>location.reload();
+function stageOf(score){
+ const clarity=DIMS.reduce((s,d)=>s+Math.abs(score[d[1]]-score[d[2]])/15,0)/4;
+ if(clarity<0.22)return{key:'low',name:'低阶 · 探索期',clarity,
+  text:'你正处在探索期：几个维度都比较接近，说明你还在不同状态之间切换，容易被环境和身边的人带着走。这不是坏事，弹性大、学什么都快；下一步是慢慢分清哪些选择是自己真想要的，哪些只是顺着别人。把优势那一栏当方向盘，坑那一栏当刹车，阶段自然会往上走。'};
+ if(clarity<0.48)return{key:'mid',name:'中阶 · 成长期',clarity,
+  text:'你正处在成长期：性格轮廓已经清晰，知道自己擅长什么、适合什么场合，开始有意识地扬长避短。这一阶段最容易卡在舒适区里，用顺手的方式解决所有问题。刻意练一练坑里提到的那一面，你的上限会明显打开。'};
+ return{key:'high',name:'高阶 · 稳定期',clarity,
+  text:'你正处在稳定期：四个维度倾向都很明确，自我认知清楚，做决定不摇摆，别人也容易摸清你的风格。这一阶段的课题不是改性格，而是给强项留弹性：太明确的倾向用过头就会变成盲区，偶尔反着来一次，反而显得成熟。'};
+}
+function figureSVG(code,look){
+ const c=look[0];
+ return `<svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true">
+ <circle cx="100" cy="100" r="88" fill="rgba(255,255,255,.10)"/>
+ <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,233,176,.7)" stroke-width="2" stroke-dasharray="4 7"/>
+ <circle cx="100" cy="76" r="30" fill="#ffe3c2"/>
+ <path d="M70 74a30 30 0 0 1 60 0l0-14a30 22 0 0 0-60 0z" fill="${c}"/>
+ <circle cx="89" cy="78" r="3.4" fill="#2b1b3d"/><circle cx="111" cy="78" r="3.4" fill="#2b1b3d"/>
+ <path d="M90 92q10 8 20 0" stroke="#2b1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="79" cy="88" r="5" fill="rgba(244,114,182,.55)"/><circle cx="121" cy="88" r="5" fill="rgba(244,114,182,.55)"/>
+ <path d="M52 168c6-34 26-50 48-50s42 16 48 50z" fill="${c}"/>
+ <path d="M84 122l16 18 16-18-6 46H90z" fill="rgba(255,255,255,.88)"/>
+ <text x="100" y="46" text-anchor="middle" font-size="26" fill="#ffe9b0">${look[2]}</text>
+ <text x="34" y="70" font-size="15" fill="rgba(255,233,176,.9)">✦</text>
+ <text x="158" y="84" font-size="13" fill="rgba(255,233,176,.9)">✦</text>
+ </svg>`;
+}
+function finish(){
+ $('quiz').style.display='none';
+ const score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+ answers.forEach(x=>score[x]++);
+ const code=DIMS.map(d=>score[d[1]]>=score[d[2]]?d[1]:d[2]).join('');
+ const t=TYPES[code],look=LOOK[code],st=stageOf(score);
+ $('tarot').style.background=`radial-gradient(420px 300px at 50% 0%,${look[0]} 0,transparent 70%),linear-gradient(170deg,${look[0]},${look[1]})`;
+ $('figure').innerHTML=figureSVG(code,look);
+ $('typeCode').textContent=code;$('typeName').textContent=t[0];$('typeTag').textContent=t[1];
+ $('stageBadge').textContent='心智阶段 · '+st.name;
+ $('stageText').textContent=st.text;
+ $('stageGrid').innerHTML=[['low','低阶','探索期'],['mid','中阶','成长期'],['high','高阶','稳定期']]
+  .map(x=>`<div class="stage-cell ${x[0]===st.key?'on':''}"><b>${x[1]}</b>${x[2]}${x[0]===st.key?'<br>你在这里':''}</div>`).join('');
+ $('strength').textContent=t[2]+' 这是你最顺手的武器，重要场合先亮它，胜率最高。';
+ $('pitfall').textContent=t[3]+' 意识到这一点，本身就是升级的开始，不用改掉自己，提前打个补丁就行。';
+ $('scene').textContent=t[4]+' 把自己放在对的场子里，比硬改性格管用得多。';
+ $('bars').innerHTML=DIMS.map(d=>{
+  const a=score[d[1]],b=score[d[2]],tot=a+b,pa=Math.round(a/tot*100),pb=100-pa;
+  return `<div class="bar-row"><div class="bar-top"><span class="${a>=b?'win':''}">${d[3]} ${d[1]} ${pa}%</span><span class="${b>a?'win':''}">${pb}% ${d[2]} ${d[4]}</span></div><div class="track"><span class="fill" style="width:${pa}%;background:${d[5]}"></span><span class="fill2" style="width:${pb}%;background:${d[5]}"></span></div></div>`;
+ }).join('');
+ $('result').style.display='block';
+ drawPoster(code,t,score,look,st);
+ window.scrollTo(0,0);
+}
+function drawPoster(code,t,score,look,st){
+ const c=document.createElement('canvas');c.width=1080;c.height=1440;
+ const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,1440);g.addColorStop(0,look[0]);g.addColorStop(1,look[1]);
+ x.fillStyle=g;x.fillRect(0,0,1080,1440);
+ let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+ x.fillStyle='rgba(255,255,255,.85)';
+ for(let i=0;i<90;i++){x.beginPath();x.arc(rnd()*1080,rnd()*1440,rnd()*2.4+0.8,0,7);x.fill();}
+ x.strokeStyle='rgba(242,198,109,.9)';x.lineWidth=4;roundRect(x,44,44,992,1352,36);x.stroke();
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;roundRect(x,64,64,952,1312,28);x.stroke();
+ x.textAlign='center';
+ x.fillStyle='#ffe9b0';x.font='700 34px sans-serif';
+ x.fillText('✦ 性 格 类 型 测 试 ✦',540,150);
+ // figure
+ x.beginPath();x.arc(540,330,118,0,7);x.fillStyle='rgba(255,255,255,.12)';x.fill();
+ x.setLineDash([5,9]);x.strokeStyle='rgba(255,233,176,.8)';x.lineWidth=3;x.stroke();x.setLineDash([]);
+ x.beginPath();x.arc(540,306,52,0,7);x.fillStyle='#ffe3c2';x.fill();
+ x.beginPath();x.arc(540,292,52,Math.PI,0);x.fillStyle=look[0];x.fill();
+ x.fillStyle='#2b1b3d';
+ x.beginPath();x.arc(521,312,6,0,7);x.fill();x.beginPath();x.arc(559,312,6,0,7);x.fill();
+ x.strokeStyle='#2b1b3d';x.lineWidth=5;x.beginPath();x.arc(540,322,18,0.15*Math.PI,0.85*Math.PI);x.stroke();
+ x.fillStyle='rgba(244,114,182,.6)';
+ x.beginPath();x.arc(505,330,9,0,7);x.fill();x.beginPath();x.arc(575,330,9,0,7);x.fill();
+ x.fillStyle=look[0];x.beginPath();x.moveTo(458,448);x.quadraticCurveTo(470,378,540,372);x.quadraticCurveTo(610,378,622,448);x.closePath();x.fill();
+ x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.moveTo(512,380);x.lineTo(540,412);x.lineTo(568,380);x.lineTo(558,448);x.lineTo(522,448);x.closePath();x.fill();
+ x.fillStyle='#ffe9b0';x.font='44px sans-serif';x.fillText(look[2],540,240);
+ x.fillStyle='#ffffff';x.font='900 170px sans-serif';x.fillText(code,540,620);
+ x.fillStyle='#ffe9b0';x.font='800 68px sans-serif';x.fillText(t[0],540,712);
+ x.fillStyle='rgba(255,255,255,.88)';x.font='36px sans-serif';wrap(x,t[1],540,772,860,50);
+ // stage badge
+ x.font='800 34px sans-serif';
+ const bw=x.measureText('心智阶段 · '+st.name).width+64;
+ x.fillStyle='rgba(0,0,0,.30)';roundRect(x,540-bw/2,806,bw,62,31);x.fill();
+ x.strokeStyle='rgba(255,233,176,.85)';x.lineWidth=2;roundRect(x,540-bw/2,806,bw,62,31);x.stroke();
+ x.fillStyle='#ffe9b0';x.fillText('心智阶段 · '+st.name,540,850);
+ let y=952;x.font='32px sans-serif';
+ DIMS.forEach(d=>{
+  const a=score[d[1]],b=score[d[2]],tot=a+b,pa=Math.round(a/tot*100),pb=100-pa;
+  x.fillStyle='#fff';x.textAlign='right';x.fillText(d[3]+' '+d[1]+' '+pa+'%',330,y+11);
+  x.textAlign='left';x.fillText(pb+'% '+d[2]+' '+d[4],750,y+11);
+  x.fillStyle='rgba(255,255,255,.22)';roundRect(x,360,y-13,360,24,12);x.fill();
+  x.fillStyle=d[5];roundRect(x,360,y-13,360*a/tot,24,12);x.fill();
+  x.globalAlpha=.45;roundRect(x,360+360*a/tot,y-13,360*b/tot,24,12);x.fill();x.globalAlpha=1;
+  y+=76;
+ });
+ x.textAlign='center';x.fillStyle='rgba(255,255,255,.94)';x.font='34px sans-serif';
+ wrap(x,t[2],540,y+36,860,50);
+ x.fillStyle='rgba(255,233,176,.92)';x.font='30px sans-serif';
+ x.fillText('公众号「季晓男的商业实验室」',540,1346);
+ const img=$('poster');img.src=c.toDataURL('image/png');img.style.display='block';
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrap(x,text,cx,y,maxW,lh){let line='',yy=y;for(const ch of text){if(x.measureText(line+ch).width>maxW){x.fillText(line,cx,yy);line=ch;yy+=lh;}else line+=ch;}if(line)x.fillText(line,cx,yy);return yy;}
+</script>
+</body>
+</html>
